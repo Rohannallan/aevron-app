@@ -1,0 +1,220 @@
+/* Nav spans full viewport; main content sits in a centered column between extremes. */
+
+:root {
+  --page-gutter: clamp(32px, 4.5vw, 72px);
+  --section-max-width: 1320px;
+  --section-inline-padding: clamp(28px, 3vw, 40px);
+}
+
+.page-frame {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  box-sizing: border-box;
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--section-inline-padding);
+  padding-right: var(--section-inline-padding);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.section {
+  position: relative;
+  box-sizing: border-box;
+  padding-top: clamp(44px, 5.5vw, 80px);
+  padding-bottom: clamp(44px, 5.5vw, 80px);
+}
+
+/** Tighter handoff from Hero → What Aevron is only; all other section gaps unchanged. */
+#top.section {
+  padding-bottom: clamp(20px, 2.5vw, 36px);
+}
+
+#top.section + .section {
+  padding-top: clamp(20px, 2.5vw, 36px);
+  padding-bottom: clamp(20px, 2.5vw, 36px);
+}
+
+/** Tighter handoff from What Aevron is → The synthesis only. */
+#how-it-works.section {
+  padding-top: clamp(20px, 2.5vw, 36px);
+}
+
+.section-content-inset-left {
+  left: max(
+    var(--section-inline-padding),
+    calc((100vw - min(var(--section-max-width), 100vw)) / 2 + var(--section-inline-padding))
+  );
+}
+
+.home-synthesis-insight {
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(440px, 78%);
+  padding: clamp(24px, 3.5vw, 44px);
+}
+
+.home-synthesis-graph-controls {
+  position: absolute;
+  right: clamp(16px, 5vw, 80px);
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+}
+
+.home-synthesis-capture-field {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 16px;
+  padding: 10px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-sizing: border-box;
+}
+
+.home-synthesis-capture-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+.home-synthesis-capture-input--multiline {
+  resize: none;
+  min-height: 4.5em;
+  line-height: 1.5;
+  overflow: hidden;
+  field-sizing: content;
+}
+
+.home-synthesis-capture-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.home-synthesis-capture-stack .home-synthesis-capture-field {
+  display: block;
+}
+
+.home-synthesis-capture-stack .home-synthesis-capture-submit {
+  width: 100%;
+}
+
+.home-synthesis-capture-submit {
+  flex-shrink: 0;
+  height: 44px;
+}
+
+.home-foreground {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-foreground a,
+.home-foreground button,
+.home-foreground input,
+.home-foreground textarea,
+.home-foreground select,
+.home-foreground [role='button'],
+.home-foreground nav,
+.home-foreground .home-building-neural-map,
+.home-foreground .home-synthesis-graph,
+.home-foreground .home-synthesis-graph canvas {
+  pointer-events: auto;
+}
+
+.home-synthesis-graph__canvas {
+  touch-action: none;
+}
+
+@media (max-width: 767px) {
+  .home-synthesis-graph__canvas {
+    touch-action: pan-y;
+  }
+
+  .home-synthesis-graph-hint {
+    display: none;
+  }
+
+  .home-synthesis-insight {
+    top: auto;
+    bottom: clamp(16px, 3vh, 32px);
+    transform: none;
+    left: 12px;
+    right: 118px;
+    width: auto;
+    max-width: none;
+    padding: clamp(14px, 3vw, 20px);
+  }
+
+  .home-synthesis-graph-controls {
+    flex-direction: column;
+    align-items: flex-end;
+    bottom: clamp(20px, 3.5vh, 36px);
+  }
+}
+
+/** Soft edge fade for full-bleed home stages — blends into the neural page background. */
+.home-stage-vignette-mask {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 0.8%,
+      #000 2%,
+      #000 98%,
+      rgba(0, 0, 0, 0.5) 99.2%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 0.6%,
+      #000 1.5%,
+      #000 98.5%,
+      rgba(0, 0, 0, 0.45) 99.4%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 0.8%,
+      #000 2%,
+      #000 98%,
+      rgba(0, 0, 0, 0.5) 99.2%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 0.6%,
+      #000 1.5%,
+      #000 98.5%,
+      rgba(0, 0, 0, 0.45) 99.4%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}

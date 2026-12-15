@@ -1,0 +1,36 @@
+{
+  "name": "CleanMax Q1 FY27 decision-grade regression",
+  "message": "Analyse CleanMax Q1 FY27 and tell me whether I should hold or sell.",
+  "entity": "Clean Max Enviro Energy Solutions Limited",
+  "evidence": "Official investor presentation — Q1 FY27\nRevenue from operations ₹832 crore; ₹402 crore (Q1 FY27 vs Q1 FY26).\nAdjusted EBITDA ₹494 crore; ₹284 crore (Q1 FY27 vs Q1 FY26).\nRE Power Sales 76.4% 83.7%.\nRE Services 8.7% 11.2%.\nRE Power Sales revenue ₹358 crore; ₹528 crore.\nRE Services revenue ₹41 crore; ₹300 crore.\nQ1 additions 403 MW Power Sales.\nQ1 additions 127 MW Services.\nTotal commissioning 530 MW.\nRE Power Sales operational capacity 403 MW.\nRE Services operational capacity 127 MW.\nFY27 RE Power Sales additions target 1.5 GW.\nNet debt ₹11,809 crore.\nAnnualised net debt / adjusted EBITDA 4.76x.\nPortfolio net debt / run-rate EBITDA framework 5.0x–5.5x.\nCost of project debt 8.45%.\nCash ROIC 13.03%.\nWeighted average PPA tenure 22.85 years.\nFY28 steady-state net debt guidance ₹16,000 crore.\nFY28 EBITDA guidance ₹3,000 crore.\nFY26 reported EBITDA ₹1,295 crore.\nReported EBITDA ₹463 crore (Q1 FY27).\nFinance costs ₹255 crore.\nDepreciation and impairment ₹115 crore.\nTax expense ₹39 crore.\nConsolidated PAT ₹55 crore.\nStandalone PAT ₹350 crore.\nThe board authorised an NCD facility of ₹2,500 crore; it was not issued in the period.\nMarket capitalisation ₹15,826 crore.\nQ1 FY27 PAT turned positive year over year; FY26 consolidated PAT was already positive.",
+  "expected": {
+    "segmentMargins": {
+      "powerSalesPrior": 76.4,
+      "powerSalesCurrent": 83.7,
+      "servicesPrior": 8.7,
+      "servicesCurrent": 11.2
+    },
+    "currentMargin": 59.4,
+    "priorMargin": 70.6,
+    "marginDeltaPp": -11.2,
+    "netDebtCrore": 11809,
+    "evCrore": 27635,
+    "annualizedEbitdaCrore": 1976,
+    "evAnnualizedEbitda": 14.0,
+    "capacityRemainingMw": 1097,
+    "capacityRequiredPerQuarterMw": 365.67,
+    "threeQuartersAt300MwTotal": 1303,
+    "threeQuartersAt300MwShortfall": 197,
+    "fy28VsAnnualizedRunRate": 1.52,
+    "fy28VsFy26Reported": 2.32,
+    "verdictEligible": false,
+    "cashRoic": 13.03,
+    "ppaTenureYears": 22.85,
+    "leverageFrameworkLow": 5.0,
+    "leverageFrameworkHigh": 5.5,
+    "powerSalesRevenueIncrease": 170,
+    "servicesRevenueIncrease": 259,
+    "servicesShareOfIncrease": 60.37,
+    "cashRoicDebtSpreadPp": 4.58
+  }
+}

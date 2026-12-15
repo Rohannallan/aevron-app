@@ -1,0 +1,421 @@
+[
+  {
+    "id": "acknowledge-clean",
+    "description": "Short agreement with no graph conflict",
+    "classifier": {
+      "mode": "acknowledge",
+      "personalization_shape": "calibrated_reply",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "acknowledge",
+      "max_tokens": 400,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply"
+    }
+  },
+  {
+    "id": "acknowledge-substance-override",
+    "description": "Short affirmation contradicts graph",
+    "classifier": {
+      "mode": "acknowledge",
+      "personalization_shape": "calibrated_reply",
+      "engagement": null,
+      "substance_hit": {
+        "type": "graph_contradiction",
+        "summary": "User affirmed bootstrap viability but captured raise-first in March"
+      },
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 600,
+      "end_with_question": false,
+      "format": "plain",
+      "substance_override": true,
+      "personalization_shape": "calibrated_reply",
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "deliver-gtm",
+    "description": "Explicit GTM strategy request",
+    "classifier": {
+      "mode": "deliver",
+      "personalization_shape": "artifact_synthesis",
+      "engagement": "pivoted",
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": "executor",
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "deliver",
+      "max_tokens": 8000,
+      "end_with_question": false,
+      "format": "artifact",
+      "inject_world_knowledge": true,
+      "deliver_synthesis": true,
+      "personalization_shape": "artifact_synthesis",
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "explore-analytical",
+    "description": "Opening analytical exploration",
+    "classifier": {
+      "mode": "explore",
+      "personalization_shape": "connection_forward",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "explore",
+      "max_tokens": 4000,
+      "end_with_question": false,
+      "format": "exploratory",
+      "personalization_shape": "connection_forward",
+      "inject_world_knowledge": true,
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "challenge-pushback",
+    "description": "User invites stress-test",
+    "classifier": {
+      "mode": "challenge",
+      "personalization_shape": "connection_forward",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "challenge",
+      "max_tokens": 4000,
+      "end_with_question": false,
+      "format": "exploratory",
+      "personalization_shape": "connection_forward",
+      "inject_world_knowledge": true,
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "analysis-breakdown",
+    "description": "Explicit analysis request triggers analysis_synthesis shape",
+    "classifier": {
+      "mode": "explore",
+      "personalization_shape": "analysis_synthesis",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "Analyze where this GTM strategy breaks if we prioritize federation over POC",
+    "expect": {
+      "effective_mode": "explore",
+      "max_tokens": 4000,
+      "end_with_question": false,
+      "format": "exploratory",
+      "personalization_shape": "analysis_synthesis",
+      "inject_world_knowledge": true,
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "converse-normal",
+    "description": "Normal back-and-forth",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 1200,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply",
+      "use_insight_prep": false,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "reframe-stuck",
+    "description": "User circling without advancing",
+    "classifier": {
+      "mode": "reframe",
+      "personalization_shape": "reframe_pivot",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "reframe",
+      "max_tokens": 1200,
+      "end_with_question": false,
+      "format": "reframe_format",
+      "personalization_shape": "reframe_pivot",
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "converse-no-challenge",
+    "description": "User asked not to be pushed",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": true
+    },
+    "state": {
+      "user_requested_no_challenge": false
+    },
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 1200,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply"
+    }
+  },
+  {
+    "id": "preference-pivot-poc",
+    "description": "Short preference pivot \u2014 tight calibrated cap, sharp not long",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": "engaged",
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "I need both, but more proof of concept",
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 280,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply",
+      "calibrated_sharp": true,
+      "require_initiative": true,
+      "calibrated_word_limit": 100,
+      "use_insight_prep": false,
+      "buffer_generation": true,
+      "inject_world_knowledge": false
+    }
+  },
+  {
+    "id": "preference-pivot-it-is-both",
+    "description": "It-is-both preference pivot \u2014 initiative required, anti-mirror calibrated",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": "engaged",
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "It is both, but I am looking more for proof of concept",
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 280,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply",
+      "calibrated_sharp": true,
+      "require_initiative": true,
+      "calibrated_word_limit": 100,
+      "use_insight_prep": false,
+      "buffer_generation": true,
+      "inject_world_knowledge": false
+    }
+  },
+  {
+    "id": "engaged-answer-cap",
+    "description": "Engaged substantive answer earns +25% token cap on converse",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": "engaged",
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "POC matters more because investors need documented mind evolution, not just federation satisfaction at day 60",
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 1500,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply",
+      "engagement_instruction": true,
+      "require_initiative": true,
+      "use_insight_prep": true,
+      "buffer_generation": false
+    }
+  },
+  {
+    "id": "non-answered-hmm",
+    "description": "Non-answered dodge forces tight cap and no follow-up question",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": "non_answered",
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "hmm",
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 180,
+      "end_with_question": false,
+      "format": "plain",
+      "personalization_shape": "calibrated_reply",
+      "calibrated_sharp": true,
+      "engagement_instruction": true,
+      "inject_world_knowledge": false
+    }
+  },
+  {
+    "id": "deliver-with-abandoned",
+    "description": "Deliver turn respects abandoned threads list",
+    "classifier": {
+      "mode": "deliver",
+      "personalization_shape": "artifact_synthesis",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": "executor",
+      "user_requested_no_challenge": false
+    },
+    "state": {
+      "abandoned_threads": [
+        {
+          "topic": "Should you raise now?",
+          "abandoned_at_turn": 2,
+          "inline_used": false
+        }
+      ]
+    },
+    "expect": {
+      "effective_mode": "deliver",
+      "max_tokens": 8000,
+      "end_with_question": false,
+      "format": "artifact",
+      "inject_world_knowledge": true,
+      "deliver_synthesis": true,
+      "personalization_shape": "artifact_synthesis"
+    }
+  },
+  {
+    "id": "register-surface-converse",
+    "description": "Surface depth profile trims converse token cap by 15%",
+    "classifier": {
+      "mode": "converse",
+      "personalization_shape": "calibrated_reply",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "user_message": "what channels would you try first for early users if you only had time for two experiments this month",
+    "writer_profile": {
+      "persona": "founder",
+      "primary_domain": null,
+      "output_type": null,
+      "thinking_phase": null,
+      "depth_preference": "surface",
+      "evidence_preference": null,
+      "founder_stage": null,
+      "founder_primary_goal": null,
+      "founder_constraint": null,
+      "style_fingerprint": null,
+      "research_depth": null,
+      "evidence_type": null,
+      "piece_length": null,
+      "audience": null,
+      "top_themes": [],
+      "most_connected_ideas": []
+    },
+    "expect": {
+      "effective_mode": "converse",
+      "max_tokens": 1020,
+      "end_with_question": false,
+      "format": "plain",
+      "register_instruction": true
+    }
+  },
+  {
+    "id": "register-deep-explore",
+    "description": "Deep depth profile expands explore token cap by 15%",
+    "classifier": {
+      "mode": "explore",
+      "personalization_shape": "connection_forward",
+      "engagement": null,
+      "substance_hit": null,
+      "elevation_override": null,
+      "matching_agent": null,
+      "user_requested_no_challenge": false
+    },
+    "writer_profile": {
+      "persona": "researcher",
+      "primary_domain": null,
+      "output_type": null,
+      "thinking_phase": null,
+      "depth_preference": "deep",
+      "evidence_preference": null,
+      "founder_stage": null,
+      "founder_primary_goal": null,
+      "founder_constraint": null,
+      "style_fingerprint": null,
+      "research_depth": null,
+      "evidence_type": null,
+      "piece_length": null,
+      "audience": null,
+      "top_themes": [],
+      "most_connected_ideas": []
+    },
+    "expect": {
+      "effective_mode": "explore",
+      "max_tokens": 4600,
+      "end_with_question": false,
+      "format": "exploratory",
+      "register_instruction": true,
+      "inject_world_knowledge": true
+    }
+  }
+]

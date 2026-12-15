@@ -1,0 +1,37 @@
+[
+  {
+    "entity": "Clean Max Enviro Energy Solutions Limited",
+    "message": "Analyse CleanMax Q1 FY27 and tell me whether I should hold or sell",
+    "officialUrl": "https://www.cleanmax.com/investors/q1-fy27-results.pdf",
+    "evidence": "Revenue ₹832 crore. Adjusted EBITDA ₹494 crore. Net debt ₹11,809 crore. RE Power Sales EBITDA margin 83.7%. Operating cash flow was not stated in this presentation.",
+    "requiredFields": ["revenue", "ebitda", "net_debt", "segment_margin"]
+  },
+  {
+    "entity": "Infosys Limited",
+    "message": "Review Infosys Q1 results and tell me whether I should hold or sell",
+    "officialUrl": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q1/documents/financial-statements.pdf",
+    "evidence": "Revenue from operations ₹42,279 crore. Operating profit ₹8,901 crore. Net profit ₹6,921 crore. Cash generated from operations ₹8,400 crore.",
+    "requiredFields": ["revenue", "ebitda", "pat", "operating_cash_flow"]
+  },
+  {
+    "entity": "ITC Limited",
+    "message": "Analyse ITC quarterly results and tell me whether I should hold or sell",
+    "officialUrl": "https://www.itcportal.com/investor/pdf/quarterly-results.pdf",
+    "evidence": "Gross revenue ₹20,376 crore. EBITDA ₹6,500 crore. Profit after tax ₹5,244 crore. Segment revenue and segment results were included in the annexure.",
+    "requiredFields": ["revenue", "ebitda", "pat", "segment_revenue"]
+  },
+  {
+    "entity": "Tata Consultancy Services Limited",
+    "message": "Review TCS results and tell me whether I should hold or sell",
+    "officialUrl": "https://www.tcs.com/content/dam/global-tcs/en/pdfs/investor-relations/financial-statements.pdf",
+    "evidence": "Revenue ₹63,575 crore. Operating margin 24.5%. Net income ₹12,760 crore. Cash flow from operations ₹15,200 crore.",
+    "requiredFields": ["revenue", "ebitda", "pat", "operating_cash_flow"]
+  },
+  {
+    "entity": "Wipro Limited",
+    "message": "Review Wipro earnings and tell me whether I should hold or sell",
+    "officialUrl": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results.pdf",
+    "evidence": "IT services revenue ₹22,100 crore. Operating profit ₹3,900 crore. Net income ₹3,350 crore. Operating cash flow ₹4,100 crore.",
+    "requiredFields": ["revenue", "ebitda", "pat", "operating_cash_flow"]
+  }
+]

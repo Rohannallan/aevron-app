@@ -1,0 +1,811 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #0d0d14;
+  --foreground: #e8e8f2;
+  --foreground-muted: rgba(232, 232, 242, 0.6);
+
+  --ease-enter: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-enter: 280ms;
+  --dur-exit: 280ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* No default browser focus ring (avoids blue rectangle on buttons/links app-wide). */
+:where(
+  button,
+  a,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  summary
+):focus,
+:where(
+  button,
+  a,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  summary
+):focus-visible {
+  outline: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(232, 232, 242, 0.3);
+}
+
+.system-scroll::-webkit-scrollbar {
+  display: none;
+}
+.system-scroll {
+  scrollbar-width: none;
+}
+
+.purple-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.2) transparent;
+}
+
+.purple-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.purple-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.purple-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 999px;
+}
+
+.purple-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+.tags-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+}
+
+.tags-dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tags-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tags-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 999px;
+}
+
+.tags-dropdown::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.2) transparent;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 999px;
+}
+
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+.exploration-scroll {
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(167, 139, 250, 0.65) rgba(255, 255, 255, 0.04);
+}
+
+.exploration-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.exploration-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.exploration-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.65);
+  border-radius: 999px;
+}
+
+.exploration-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.85);
+}
+
+.explorer-message-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* Explorer message selection — CSS-only hover so drag-select never remounts text */
+.explorer-idea-paragraph:hover {
+  border-left-color: rgba(139, 92, 246, 0.45) !important;
+}
+
+.explorer-copy-btn-wrap {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.explorer-assistant-bubble:hover .explorer-copy-btn-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.explorer-message-actions {
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.explorer-message-actions:hover,
+.explorer-assistant-bubble:hover .explorer-message-actions {
+  opacity: 1;
+}
+
+.explorer-message-body,
+.explorer-message-body * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.explorer-message-body ::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #fff;
+}
+
+.graph-panel-feed {
+  scrollbar-gutter: stable;
+}
+
+.graph-panel-feed::-webkit-scrollbar {
+  width: 6px;
+}
+
+.graph-panel-feed::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+  min-height: 40px;
+}
+
+.graph-panel-feed::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+/* Clinical intelligence — subtle lattice over exploration canvas (purple / blue) */
+.clinical-grid-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(139, 92, 246, 0.05) 1px, transparent 0),
+    radial-gradient(circle at 12px 12px, rgba(99, 102, 241, 0.03) 0.5px, transparent 0);
+  background-size: 22px 22px, 22px 22px;
+  mask-image: radial-gradient(ellipse at 45% 35%, black 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 45% 35%, black 15%, transparent 72%);
+  pointer-events: none;
+}
+
+.developed-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.developed-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Button press feedback */
+.btn-press {
+  will-change: transform;
+  transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* Icon button press */
+.btn-icon-press {
+  will-change: transform;
+  transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+}
+.btn-icon-press:active {
+  transform: scale(0.92);
+}
+
+/* Subtle card press */
+.card-press {
+  will-change: transform;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.card-press:active {
+  transform: scale(0.99);
+}
+
+/* Smooth hover for all pointer elements */
+[style*="cursor: pointer"],
+[style*="cursor:pointer"] {
+  transition: opacity 150ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.idea-card {
+  will-change: transform;
+}
+
+.idea-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.091) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.idea-card:active {
+  transform: translateY(0px) scale(0.99);
+  transition: transform 150ms ease;
+}
+
+.developed-card {
+  will-change: transform;
+  transition: border-top-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.developed-card:hover {
+  border-top-color: rgba(139, 92, 246, 0.26) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.developed-card:active {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes aevronHalo {
+  from { opacity: 0.5; transform: scale(0.94); }
+  to   { opacity: 0.9; transform: scale(1.04); }
+}
+
+/* ---------------------------------------------------------------- */
+/* Mobile responsive layout (<768px)                                */
+/* Desktop (>=768px) is intentionally untouched.                    */
+/* ---------------------------------------------------------------- */
+
+.mobile-only { display: none; }
+
+.content-skeleton-ideas-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1200px) {
+  .content-skeleton-ideas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Visibility helpers */
+  .desktop-only { display: none !important; }
+  .mobile-only { display: flex; }
+
+  /* Force dark canvas on mobile — do not follow OS light appearance */
+  html, body {
+    background-color: #0d0d14;
+    color-scheme: dark;
+  }
+
+  /* No horizontal scroll anywhere on mobile */
+  html, body { overflow-x: hidden; }
+
+  /* TopBar — slimmer on mobile, opaque dark track */
+  .topbar-root {
+    height: 52px !important;
+    padding: 0 16px !important;
+    background: rgba(13, 13, 20, 0.95) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+  .topbar-logo-svg { width: 28px !important; height: 28px !important; }
+  .topbar-wordmark { font-size: 16px !important; letter-spacing: 4px !important; }
+  .topbar-search { display: none !important; }
+
+  /* Sidebar — fully hidden on mobile */
+  .sidebar-root { display: none !important; }
+
+  /* Dashboard main — drop sidebar margin, leave space for bottom nav */
+  .dashboard-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding-top: 52px !important;
+    padding-bottom: 72px !important;
+  }
+  .dashboard-main-inner {
+    padding: 20px 16px !important;
+    gap: 32px !important;
+  }
+
+  /* Route skeletons — match mobile dashboard layout */
+  .content-skeleton-dashboard {
+    padding: 20px 16px !important;
+    gap: 32px !important;
+  }
+  .content-skeleton-developed-row {
+    flex-direction: column !important;
+    overflow-x: visible !important;
+    gap: 12px !important;
+  }
+  .content-skeleton-developed-card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 168px !important;
+  }
+  .content-skeleton-ideas-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .content-skeleton-synthesis-hero,
+  .content-skeleton-synthesis-body {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .content-skeleton-archive,
+  .content-skeleton-deleted,
+  .content-skeleton-settings {
+    padding: 20px 16px !important;
+  }
+
+  /* CaptureBar — thumb-friendly, slightly more compact than v1 */
+  .capture-card { border-radius: 14px !important; }
+  .capture-textarea {
+    font-size: 16px !important; /* Critical: prevents iOS Safari auto-zoom */
+    min-height: 88px !important;
+    padding: 14px !important;
+    line-height: 1.55 !important;
+  }
+  .capture-toolbar { padding: 2px 8px !important; height: auto !important; min-height: 52px !important; }
+  .capture-tool-btn { padding: 10px !important; min-width: 44px !important; min-height: 44px !important; }
+  .capture-submit-wrap { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .capture-submit { width: 44px !important; height: 44px !important; }
+
+  /* BrainActivityBanner — tighter on mobile */
+  .brain-banner { padding: 12px 14px !important; gap: 8px !important; }
+
+  /* DevelopedIdeas — vertical stack, tighter on mobile */
+  .developed-scroll-row {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-x: visible !important;
+    gap: 12px !important;
+    padding-bottom: 0 !important;
+  }
+  .developed-card-mobile {
+    width: 100% !important;
+    flex-shrink: 1 !important;
+    border-radius: 12px !important;
+    margin-bottom: 0 !important;
+    padding: 14px 16px !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+  }
+  .developed-card-mobile .developed-card-title { font-size: 14px !important; line-height: 1.4 !important; }
+  .developed-card-mobile .developed-card-bullet { font-size: 12.5px !important; line-height: 1.5 !important; }
+  .developed-card-mobile .developed-card-actions { font-size: 12.5px !important; gap: 14px !important; }
+  .developed-scroll-arrows { display: none !important; }
+
+  /* AllIdeas grid — single column */
+  .ideas-grid { grid-template-columns: 1fr !important; }
+  .idea-card { padding: 16px !important; }
+  .idea-card-conn { padding: 8px !important; min-width: 36px; min-height: 36px; }
+
+  /* IdeaPanel — full screen */
+  .idea-panel-sheet {
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    border-left: none !important;
+    box-shadow: none !important;
+  }
+  .idea-panel-content {
+    padding: 48px 20px 80px !important;
+  }
+  .idea-panel-close {
+    top: 16px !important;
+    right: 16px !important;
+    padding: 12px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .idea-panel-opening { font-size: 15px !important; }
+  .idea-panel-section-label { font-size: 11px !important; }
+  .idea-panel-angle-title { font-size: 14px !important; }
+  .idea-panel-question { font-size: 14px !important; }
+
+  /* ConnectionsPopover — bottom sheet */
+  .connections-sheet-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 80;
+  }
+  .connections-sheet-positioner {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100vw !important;
+    z-index: 81;
+  }
+  .connections-sheet-card {
+    max-height: none !important;
+    height: 70vh !important;
+    border-radius: 16px 16px 0 0 !important;
+    background: rgba(20, 20, 32, 0.98) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 20px) !important;
+  }
+  .connections-sheet-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 12px auto;
+  }
+
+  /* Explorer inquiry sheet — reuses the connections sheet chrome, but must
+     never inherit the `.exploration-graph-panel { display: none }` rule. */
+  .exploration-inquiry-sheet {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (min-width: 768px) {
+  .connections-sheet-handle { display: none; }
+  /* Logo lockup is non-interactive on desktop; mobile users tap to /dashboard. */
+  .topbar-logo-link { pointer-events: none; cursor: default; }
+}
+
+@media (max-width: 767px) {
+  /* Avatar dropdown — mobile spec: top 52px, right 12px, #0f0f1a card,
+     44px tap-target rows, danger color on Sign out. */
+  .topbar-avatar-dropdown {
+    top: 52px !important;
+    right: 12px !important;
+    background: rgba(20, 20, 32, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px !important;
+    min-width: 160px !important;
+    padding: 4px 0 !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+  }
+  .topbar-avatar-item {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .topbar-avatar-item--danger { color: #ef4444 !important; }
+}
+
+/* Auth pages (login, signup) — mobile sizing (extra compact) */
+@media (max-width: 767px) {
+  .auth-card {
+    padding: 18px 16px !important;
+    border-radius: 12px !important;
+    max-width: 360px !important;   /* keeps the card from stretching edge-to-edge on tablets */
+  }
+  .auth-logo-row { gap: 8px !important; }
+  .auth-logo-mark { width: 30px !important; height: 30px !important; }
+  .auth-logo-svg { width: 24px !important; height: 24px !important; }
+  .auth-wordmark { font-size: 16px !important; letter-spacing: 3px !important; }
+  .auth-h1 {
+    font-size: 20px !important;
+    margin-top: 12px !important;
+    letter-spacing: -0.3px !important;
+    line-height: 1.2 !important;
+  }
+  .auth-subtitle { font-size: 12px !important; margin-top: 3px !important; }
+
+  /* Labels — smaller, less aggressive tracking */
+  .auth-form label {
+    font-size: 11px !important;
+    letter-spacing: 1.6px !important;
+    margin-bottom: 5px !important;
+  }
+
+  /* Form — tighter vertical rhythm */
+  .auth-form { margin-top: 14px !important; }
+  .auth-form > div { margin-bottom: 10px !important; }
+
+  /* 16px font on inputs is non-negotiable to prevent iOS auto-zoom */
+  .auth-input { font-size: 16px !important; padding: 10px 13px !important; border-radius: 8px !important; }
+
+  /* Submit — still a comfortable tap target (>=44px tall once line-height is included) */
+  .auth-submit { padding: 11px !important; margin-top: 12px !important; border-radius: 8px !important; font-size: 13px !important; }
+
+  /* Footer — minimal breathing room */
+  .auth-footer { margin-top: 12px !important; padding-top: 12px !important; }
+  .auth-footer-link { font-size: 12px !important; }
+  .auth-disclaimer {
+    white-space: normal !important;
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+    margin-top: 10px !important;
+  }
+  .auth-disclaimer span { font-size: 11.5px !important; }
+}
+
+/*
+ * Short / Windows-scaled laptop viewports — auth cards were overscaled
+ * (large fixed 34px titles + tall padding on ~720–800px visual height).
+ */
+@media (max-height: 820px) {
+  .auth-card {
+    padding: clamp(18px, 3.5vh, 28px) clamp(20px, 3vw, 32px) !important;
+    max-height: min(92dvh, 100%) !important;
+    overflow-y: auto !important;
+  }
+  .auth-h1 {
+    font-size: clamp(22px, 3.2vh, 28px) !important;
+    margin-top: 12px !important;
+  }
+  .auth-form { margin-top: 16px !important; }
+  .auth-form > div { margin-bottom: 10px !important; }
+  .auth-submit { margin-top: 10px !important; padding: 11px !important; }
+  .auth-footer { margin-top: 12px !important; padding-top: 12px !important; }
+  .auth-disclaimer { margin-top: 8px !important; }
+}
+
+/* Bottom nav — only renders on mobile via .mobile-only flex rule above */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  ), #0d0d14;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 768px) {
+  .writing-textarea::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .writing-textarea::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .writing-textarea::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.4);
+    border-radius: 4px;
+  }
+
+  .writing-textarea::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.6);
+  }
+}
+
+@media (min-width: 768px) {
+  .writing-textarea {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+  }
+}
+
+@keyframes brain-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 1px rgba(139, 92, 246, 0.35));
+  }
+  8% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.75))
+      drop-shadow(0 0 10px rgba(139, 92, 246, 0.4));
+  }
+  9% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.45));
+  }
+  42% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.4));
+  }
+  43% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.9))
+      drop-shadow(0 0 14px rgba(139, 92, 246, 0.55));
+  }
+  44% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.5));
+  }
+  70% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.4));
+  }
+  71% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.7))
+      drop-shadow(0 0 11px rgba(139, 92, 246, 0.45));
+  }
+  72% {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.45));
+  }
+}
+
+.brain-flicker-icon {
+  animation: brain-flicker 4s ease-in-out infinite;
+}
+
+@keyframes mind-breathe {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 0.48; }
+}
+
+.mind-graph-canvas {
+  animation: mind-breathe 12s ease-in-out infinite;
+}
+
+.mind-input-glow {
+  position: absolute;
+  inset: -12px -8px -8px;
+  pointer-events: none;
+  border-radius: 24px;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+@keyframes mind-input-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 6px 32px rgba(139, 92, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    border-color: rgba(139, 92, 246, 0.22);
+  }
+}
+
+.mind-input-breathe {
+  animation: mind-input-breathe 4.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@media (max-width: 767px) {
+  .exploration-stage {
+    position: relative;
+    flex: 1;
+  }
+
+  .exploration-graph-panel {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .exploration-stage {
+    overflow: hidden;
+  }
+
+  .exploration-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .session-input-bar {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 767px) {
+  .exploration-graph-panel {
+    display: none !important;
+  }
+}

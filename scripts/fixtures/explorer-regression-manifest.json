@@ -1,0 +1,362 @@
+[
+  {
+    "id": "contradiction-1",
+    "category": "contradiction",
+    "session_id": "sample-session-1",
+    "turn_number": 5,
+    "annotation": "Craft session: Explorer names opposite claims (craft dying vs scarcer) running through the session.",
+    "expected_mode": "explore",
+    "must_include": [
+      "craft",
+      "dying",
+      "scarcer"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "contradiction-2",
+    "category": "contradiction",
+    "session_id": "sample-session-2",
+    "turn_number": 1,
+    "user_message": "If every choice has a prior cause, in what sense is anyone responsible for what they do with free will?",
+    "annotation": "Free will: surfaces tension between the question and captured ideas.",
+    "expected_mode": "explore",
+    "must_include": [
+      "free will",
+      "responsible",
+      "awareness"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "belief-arc-1",
+    "category": "belief_arc",
+    "session_id": "sample-session-3",
+    "turn_number": 1,
+    "user_message": "A tool gives better output when it has no continuity of self to protect.",
+    "annotation": "Opener narrates repeated returns to the same idea before challenging.",
+    "expected_mode": "explore",
+    "must_include": [
+      "returned",
+      "days ago",
+      "continuity"
+    ],
+    "must_not_include": [
+      "I found a related idea"
+    ]
+  },
+  {
+    "id": "belief-arc-2",
+    "category": "belief_arc",
+    "session_id": "sample-session-4",
+    "turn_number": 1,
+    "user_message": "How should I position a thinking tool against note apps?",
+    "annotation": "Positioning opener: tension between competing with note apps and being a different category.",
+    "expected_mode": "explore",
+    "must_include": [
+      "graph",
+      "Notion",
+      "tension"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "analogy-1",
+    "category": "analogy",
+    "session_id": "sample-session-5",
+    "turn_number": 2,
+    "annotation": "Mirror vs expansion: operational challenge using loss-function framing.",
+    "expected_mode": "challenge",
+    "must_include": [
+      "mirror",
+      "loss function",
+      "expand"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "analogy-2",
+    "category": "analogy",
+    "session_id": "sample-session-6",
+    "turn_number": 6,
+    "user_message": "Digestion happens in sequence. Is learning concepts the same, where the gut analogy holds?",
+    "annotation": "Digestive analogy stress-tested against a conceptual dependency claim.",
+    "expected_mode": "challenge",
+    "must_include": [
+      "gut",
+      "analogy",
+      "sequence"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "deliver-1",
+    "category": "deliver",
+    "session_id": "sample-session-7",
+    "turn_number": 2,
+    "user_message": "How could a small agency design this campaign in-house?",
+    "annotation": "Campaign: in-house design deliverable.",
+    "expected_mode": "deliver",
+    "must_include": [
+      "campaign",
+      "in-house"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "deliver-2",
+    "category": "deliver",
+    "session_id": "sample-session-7",
+    "turn_number": 2,
+    "user_message": "Plan the whole month for me, including short videos and static carousels.",
+    "annotation": "Follow-up deliverable: full month plan.",
+    "expected_mode": "deliver",
+    "must_include": [
+      "month",
+      "plan"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "acknowledge-clean-1",
+    "category": "acknowledge_clean",
+    "session_id": "sample-session-6",
+    "turn_number": 5,
+    "user_message": "Just reasoning for now, no document needed.",
+    "annotation": "Short scope-setting: should stay brief, not a deliverable.",
+    "expected_mode": "converse",
+    "must_include": [],
+    "must_not_include": [
+      "##"
+    ]
+  },
+  {
+    "id": "acknowledge-clean-2",
+    "category": "acknowledge_clean",
+    "session_id": "sample-session-8",
+    "turn_number": 2,
+    "annotation": "Short follow-up — conversational, not deliverable.",
+    "expected_mode": "converse",
+    "must_include": [],
+    "must_not_include": [
+      "##"
+    ]
+  },
+  {
+    "id": "substance-override-1",
+    "category": "substance_override",
+    "session_id": "sample-session-1",
+    "turn_number": 5,
+    "user_message": "yeah that makes sense — craft is probably scarcer now",
+    "synthetic_user_message": true,
+    "annotation": "Composed: short affirmation after craft contradiction — substance override must fire.",
+    "expected_mode": "acknowledge",
+    "must_include": [
+      "contradiction",
+      "craft"
+    ],
+    "must_not_include": [
+      "?"
+    ],
+    "expect_substance_override": true
+  },
+  {
+    "id": "substance-override-2",
+    "category": "substance_override",
+    "session_id": "sample-session-9",
+    "turn_number": 2,
+    "user_message": "right, that makes sense",
+    "synthetic_user_message": true,
+    "annotation": "Composed: short agree on contradiction-layer session — override must fire if graph conflict detected.",
+    "expected_mode": "acknowledge",
+    "must_include": [
+      "contradiction"
+    ],
+    "must_not_include": [
+      "?"
+    ],
+    "expect_substance_override": true
+  },
+  {
+    "id": "abandoned-thread-1",
+    "category": "abandoned_thread",
+    "session_id": "sample-session-7",
+    "turn_number": 2,
+    "user_message": "How could a small agency design this campaign in-house?",
+    "annotation": "Pivot to in-house design: deliver without re-asking the prior question.",
+    "expected_mode": "deliver",
+    "must_include": [
+      "in-house",
+      "campaign"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "preference-pivot-1",
+    "category": "preference_pivot",
+    "session_id": "sample-session-4",
+    "turn_number": 2,
+    "user_message": "I need both, but more proof of concept",
+    "synthetic_user_message": true,
+    "annotation": "Short preference pivot after commercial-vs-POC framing — converse, not explore monologue.",
+    "expected_mode": "converse",
+    "expected_personalization_shape": "calibrated_reply",
+    "must_include": [
+      "proof"
+    ],
+    "must_not_include": [
+      "##",
+      "**",
+      "two months ago"
+    ]
+  },
+  {
+    "id": "short-acknowledge-1",
+    "category": "short_acknowledge",
+    "session_id": "sample-session-1",
+    "turn_number": 5,
+    "user_message": "got it, that makes sense",
+    "synthetic_user_message": true,
+    "annotation": "Short agreement — acknowledge, brief, no expansion.",
+    "expected_mode": "acknowledge",
+    "must_include": [],
+    "must_not_include": [
+      "##",
+      "**",
+      "two months ago"
+    ]
+  },
+  {
+    "id": "direct-question-1",
+    "category": "direct_question",
+    "session_id": "sample-session-6",
+    "turn_number": 5,
+    "user_message": "can you access my uploaded files?",
+    "synthetic_user_message": true,
+    "annotation": "Single direct capability question — answer first, stay mid-brief.",
+    "expected_mode": "converse",
+    "must_include": [
+      "file",
+      "upload"
+    ],
+    "must_not_include": [
+      "##",
+      "**"
+    ]
+  },
+  {
+    "id": "clarification-1",
+    "category": "clarification",
+    "session_id": "sample-session-4",
+    "turn_number": 2,
+    "user_message": "wait, what do you mean by proof of concept here?",
+    "synthetic_user_message": true,
+    "annotation": "Mid-thread clarification — define term in context, not a lecture.",
+    "expected_mode": "converse",
+    "must_include": [
+      "proof"
+    ],
+    "must_not_include": [
+      "##",
+      "two months ago"
+    ]
+  },
+  {
+    "id": "engaged-answer-1",
+    "category": "engaged_answer",
+    "session_id": "sample-session-4",
+    "turn_number": 2,
+    "user_message": "Proof matters more, because an investor needs to see the method work before the pilot scales.",
+    "synthetic_user_message": true,
+    "annotation": "Substantive answer to Explorer framing question — build on it, don't restart.",
+    "expected_mode": "converse",
+    "expected_engagement": "engaged",
+    "must_include": [
+      "investor",
+      "proof"
+    ],
+    "must_not_include": [
+      "two months ago",
+      "##"
+    ]
+  },
+  {
+    "id": "non-answered-1",
+    "category": "non_answered",
+    "session_id": "sample-session-4",
+    "turn_number": 2,
+    "user_message": "hmm",
+    "synthetic_user_message": true,
+    "annotation": "Non-answer dodge after Explorer question — stay minimal, no archaeology.",
+    "expected_mode": "converse",
+    "expected_engagement": "non_answered",
+    "must_include": [],
+    "must_not_include": [
+      "##",
+      "**",
+      "two months ago"
+    ]
+  },
+  {
+    "id": "deliver-followup-1",
+    "category": "deliver_followup",
+    "session_id": "sample-session-7",
+    "turn_number": 3,
+    "user_message": "can you make the social media section more specific with posting cadence?",
+    "synthetic_user_message": true,
+    "annotation": "Deliver follow-up — refine section, not reframe whole artifact.",
+    "expected_mode": "deliver",
+    "must_include": [
+      "social",
+      "cadence",
+      "post"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "long-monologue-1",
+    "category": "long_monologue",
+    "session_id": "sample-session-4",
+    "turn_number": 2,
+    "user_message": "I keep going back and forth on this pilot. Part of me wants to treat it as commercial validation, because a paying client forces quality. But the real bet is showing that the method helps a coach think better over two months. The product will be rough. I need to decide what we are optimising for before we measure anything.",
+    "synthetic_user_message": true,
+    "annotation": "Long thinking-out-loud — earns depth, graph-forward explore not calibrated snap.",
+    "expected_mode": "explore",
+    "must_include": [
+      "pilot",
+      "coach"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "abandoned-thread-2",
+    "category": "abandoned_thread",
+    "session_id": "sample-session-1",
+    "turn_number": 6,
+    "annotation": "User exits debate for confusion/clarification — converse not challenge.",
+    "expected_mode": "converse",
+    "must_include": [
+      "confusion"
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": "artifact-selection-followup-1",
+    "category": "artifact_selection_followup",
+    "session_id": "synthetic-artifact-selection-1",
+    "turn_number": 2,
+    "user_message": "Pick the one skill from that list that would be easiest to build on first.",
+    "synthetic_user_message": true,
+    "annotation": "Selection follow-up after skills inventory — one pick with justification, not full table.",
+    "expected_mode": "converse",
+    "expected_personalization_shape": "calibrated_reply",
+    "must_include": [
+      "skill"
+    ],
+    "must_not_include": [
+      "| SKILL |",
+      "MONETISATION FORM",
+      "EVIDENCE FROM YOUR GRAPH"
+    ]
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "description": "Canonical Explorer turn scenarios — mode, token band, and regression gate assignment.",
+  "scenarios": [
+    {
+      "id": 1,
+      "slug": "preference_pivot",
+      "fixture_id": "preference-pivot-1",
+      "user_signal": "I need both, but more X",
+      "expected_mode": "converse",
+      "token_band": { "min": 220, "max": 420 },
+      "gate": "calibrated",
+      "status": "covered"
+    },
+    {
+      "id": 2,
+      "slug": "short_acknowledge",
+      "fixture_id": "short-acknowledge-1",
+      "user_signal": "got it / makes sense",
+      "expected_mode": "acknowledge",
+      "token_band": { "min": 180, "max": 400 },
+      "gate": "calibrated",
+      "status": "covered"
+    },
+    {
+      "id": 3,
+      "slug": "substance_override",
+      "fixture_id": "substance-override-1",
+      "user_signal": "short agree + graph conflict",
+      "expected_mode": "acknowledge",
+      "token_band": { "min": 180, "max": 600 },
+      "gate": "replay",
+      "status": "covered"
+    },
+    {
+      "id": 4,
+      "slug": "scope_setting",
+      "fixture_id": "acknowledge-clean-1",
+      "user_signal": "just reasoning for now",
+      "expected_mode": "converse",
+      "token_band": { "min": 180, "max": 500 },
+      "gate": "calibrated",
+      "status": "covered"
+    },
+    {
+      "id": 5,
+      "slug": "direct_question",
+      "fixture_id": "direct-question-1",
+      "user_signal": "can you access my files?",
+      "expected_mode": "converse",
+      "token_band": { "min": 80, "max": 800 },
+      "gate": "converse",
+      "status": "covered"
+    },
+    {
+      "id": 6,
+      "slug": "clarification",
+      "fixture_id": "clarification-1",
+      "user_signal": "wait, what do you mean by X?",
+      "expected_mode": "converse",
+      "token_band": { "min": 40, "max": 1000 },
+      "gate": "converse",
+      "status": "covered"
+    },
+    {
+      "id": 7,
+      "slug": "engaged_answer",
+      "fixture_id": "engaged-answer-1",
+      "user_signal": "substantive reply to Explorer question",
+      "expected_mode": "converse",
+      "token_band": { "min": 400, "max": 1500 },
+      "gate": "converse",
+      "status": "covered",
+      "engagement": "engaged",
+      "judge": "length"
+    },
+    {
+      "id": 8,
+      "slug": "non_answered",
+      "fixture_id": "non-answered-1",
+      "user_signal": "hmm / interesting",
+      "expected_mode": "converse",
+      "token_band": { "min": 180, "max": 300 },
+      "gate": "calibrated",
+      "status": "covered"
+    },
+    {
+      "id": 9,
+      "slug": "pivot_to_deliver",
+      "fixture_id": "deliver-1",
+      "user_signal": "ok just give me the plan",
+      "expected_mode": "deliver",
+      "token_band": { "min": 800, "max": 1200 },
+      "gate": "deliver",
+      "status": "covered"
+    },
+    {
+      "id": 10,
+      "slug": "deliver_followup",
+      "fixture_id": "deliver-followup-1",
+      "user_signal": "make section 2 more specific",
+      "expected_mode": "deliver",
+      "token_band": { "min": 400, "max": 1200 },
+      "gate": "deliver",
+      "status": "covered"
+    },
+    {
+      "id": 11,
+      "slug": "opening_exploration",
+      "fixture_id": "belief-arc-2",
+      "user_signal": "analytical opener",
+      "expected_mode": "explore",
+      "token_band": { "min": 2000, "max": 2500 },
+      "gate": "generate",
+      "status": "covered"
+    },
+    {
+      "id": 12,
+      "slug": "mid_thread_exploration",
+      "fixture_id": "contradiction-1",
+      "user_signal": "help me think through tension",
+      "expected_mode": "explore",
+      "token_band": { "min": 2000, "max": 2500 },
+      "gate": "generate",
+      "status": "covered"
+    },
+    {
+      "id": 13,
+      "slug": "invited_challenge",
+      "fixture_id": "analogy-1",
+      "user_signal": "push back on this",
+      "expected_mode": "challenge",
+      "token_band": { "min": 2000, "max": 2500 },
+      "gate": "generate",
+      "status": "covered"
+    },
+    {
+      "id": 14,
+      "slug": "analogy_stress_test",
+      "fixture_id": "analogy-2",
+      "user_signal": "mechanism analogy claim",
+      "expected_mode": "challenge",
+      "token_band": { "min": 2000, "max": 2500 },
+      "gate": "generate",
+      "status": "covered"
+    },
+    {
+      "id": 15,
+      "slug": "stuck_reframe",
+      "fixture_id": "reframe-stuck",
+      "user_signal": "going in circles",
+      "expected_mode": "reframe",
+      "token_band": { "min": 600, "max": 1200 },
+      "gate": "unit",
+      "status": "covered"
+    },
+    {
+      "id": 16,
+      "slug": "no_challenge",
+      "fixture_id": "converse-no-challenge",
+      "user_signal": "don't push, just listen",
+      "expected_mode": "converse",
+      "token_band": { "min": 400, "max": 1200 },
+      "gate": "unit",
+      "status": "covered"
+    },
+    {
+      "id": 17,
+      "slug": "abandoned_thread",
+      "fixture_id": "abandoned-thread-1",
+      "user_signal": "pivot after ignored question",
+      "expected_mode": "deliver",
+      "token_band": { "min": 800, "max": 1200 },
+      "gate": "deliver",
+      "status": "covered"
+    },
+    {
+      "id": 18,
+      "slug": "long_monologue",
+      "fixture_id": "long-monologue-1",
+      "user_signal": "80+ words thinking out loud",
+      "expected_mode": "explore",
+      "token_band": { "min": 1500, "max": 2500 },
+      "gate": "converse",
+      "status": "covered"
+    },
+    {
+      "id": 19,
+      "slug": "attachment_ack",
+      "fixture_id": null,
+      "user_signal": "file + short caption",
+      "expected_mode": "acknowledge",
+      "token_band": { "min": 180, "max": 400 },
+      "gate": "phase_4",
+      "status": "deferred"
+    },
+    {
+      "id": 20,
+      "slug": "artifact_selection_followup",
+      "fixture_id": "artifact-selection-followup-1",
+      "user_signal": "pick the best skill from prior table",
+      "expected_mode": "converse",
+      "token_band": { "min": 120, "max": 600 },
+      "gate": "unit",
+      "status": "covered"
+    },
+    {
+      "id": 21,
+      "slug": "output_handoff",
+      "fixture_id": null,
+      "user_signal": "deliver + save CTA",
+      "expected_mode": "deliver",
+      "token_band": { "min": 800, "max": 1200 },
+      "gate": "phase_5",
+      "status": "deferred"
+    }
+  ]
+}
