@@ -8,7 +8,7 @@ Aevron captures raw thoughts, maps how they relate, and keeps developing them wh
 
 ![The Aevron homepage, with the headline "When did you last finish a thought?" and a catch-up card showing work done while the user was away](docs/images/homepage.png)
 
-Aevron is live with open signup. I'm Rohan, its founder. This repository is the product's source, published as part of my portfolio.
+Aevron is live with open signup, and 70 people have signed up as of December 2026. I'm Rohan, and I designed and built all of it on my own. This repository is the product's source, published as part of my portfolio.
 
 ## An example
 
@@ -31,7 +31,32 @@ If nothing follows from what you wrote, Aevron says nothing.
 | **Threads** | Captures about one evolving question are held together over time, with sources and a working question you can edit. |
 | **Explorer** | A live session that challenges an idea, brings in your earlier captures, and searches the web when a claim needs checking. |
 | **Synthesis** | Thoughts that follow from two or more captures. What you keep can become a thread's live claim. What you kill does not come back. |
-| **Access keys** | One revocable key lets other AI tools search your captures and save new ones, over MCP, a REST API or an embeddable panel. |
+| **MCP, connector and plugin** | Use Aevron from other AI tools and pages. See [below](#use-aevron-from-other-tools). |
+
+## Use Aevron from other tools
+
+Create an access key in **Settings → Access keys**. The same key works in all three places, and you can revoke it at any time.
+
+| Option | Use it for | Address |
+|---|---|---|
+| **MCP server** | Any MCP client that can send a bearer token | `https://app.aevron.co/api/layer/mcp` |
+| **Connector** | Apps and scripts, over REST ([OpenAPI document](https://app.aevron.co/api/layer/v1/openapi)) | `https://app.aevron.co/api/layer/v1` |
+| **Plugin** | A panel you embed in your own page | `https://app.aevron.co/layer/embed` |
+
+A typical MCP client configuration looks like this:
+
+```json
+{
+  "mcpServers": {
+    "aevron": {
+      "url": "https://app.aevron.co/api/layer/mcp",
+      "headers": { "Authorization": "Bearer YOUR_ACCESS_KEY" }
+    }
+  }
+}
+```
+
+A key can search captures, read their connections and your thinker model, and save new captures. It cannot open Explorer sessions, return synthesis or change the thinker model. Treat it like a password.
 
 ## How it works
 

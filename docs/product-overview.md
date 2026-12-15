@@ -181,7 +181,7 @@ See [Architecture](./architecture.md) for system design detail.
 
 ## Recently Shipped
 
-- One access key for MCP, the REST API and an embeddable panel: search captures, read connections, save a capture
+- Aevron as an MCP server, a REST connector and an embeddable plugin, all opened by one access key: search captures, read connections, save a capture
 - Export or delete the private thinker model from Settings
 - Threads that read a source, clip passages and leave with a brief
 - Explorer attachments: documents, images, audio and links
